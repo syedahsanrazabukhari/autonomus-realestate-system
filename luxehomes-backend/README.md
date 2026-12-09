@@ -252,15 +252,16 @@ FRONTEND_URL=https://luxehomes.pk
 BACKEND_URL=https://api.luxehomes.pk
 ```
 
-### Vercel
+### Vercel Services
 
-For a separate backend Vercel project, set its root directory to
-`luxehomes-backend`. The Python entrypoint is configured as `main:app` in
-`pyproject.toml`. Set the required backend environment variables in Vercel,
-including `DATABASE_URL`, `DATABASE_URL_SYNC`, `REDIS_URL`, `OPENAI_API_KEY`,
-and `SECRET_KEY`. Set `FRONTEND_URL` to the frontend origin; multiple allowed
-origins can be comma-separated. Run `alembic upgrade head` against the
-production database before serving traffic.
+The root `vercel.json` deploys the frontend and backend as services in one
+Vercel project. The frontend is public at `/`; `/api/*` and `/health` route to
+the FastAPI service, whose entrypoint is `main:app`. Set the Vercel project root
+to the repository root. Add the required backend environment variables in
+Vercel, including `DATABASE_URL`, `DATABASE_URL_SYNC`, `REDIS_URL`,
+`OPENAI_API_KEY`, and `SECRET_KEY`. Set `FRONTEND_URL` to the frontend origin;
+multiple allowed origins can be comma-separated. Run `alembic upgrade head`
+against the production database before serving traffic.
 
 ### Run with Gunicorn
 ```bash

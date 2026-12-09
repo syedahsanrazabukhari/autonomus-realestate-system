@@ -54,7 +54,11 @@ export default function VoiceWidget() {
       }
       
       const sessionId = crypto.randomUUID();
-      const wsUrl = getApiBaseUrl().replace(/^http/, 'ws') + `/ws/voice/${sessionId}`;
+      const backendUrl = new URL(getApiBaseUrl(), window.location.origin);
+      backendUrl.protocol = backendUrl.protocol === 'https:' ? 'wss:' : 'ws:';
+      backendUrl.pathname = `${backendUrl.pathname.replace(/\/+$/, '')}/ws/voice/${sessionId}`;
+      backendUrl.search = '';
+      const wsUrl = backendUrl.toString();
       
       console.log('🎤 Connecting to Voice WebSocket:', wsUrl);
       shouldReconnectRef.current = true;

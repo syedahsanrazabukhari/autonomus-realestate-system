@@ -4,7 +4,7 @@ export function getApiBaseUrl() {
   const configuredUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
   if (configuredUrl) return configuredUrl.replace(/\/+$/, '');
   if (process.env.NODE_ENV === 'development') return 'http://localhost:8000/api';
-  throw new Error('NEXT_PUBLIC_API_URL must be configured outside development.');
+  return '/api';
 }
 
 const api = axios.create({

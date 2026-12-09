@@ -20,7 +20,8 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 Set `NEXT_PUBLIC_API_URL` to the backend API base URL, such as
 `http://localhost:8000/api` locally or `https://<backend-domain>/api` in Vercel.
-For Vercel, set the project root directory to `luxehomes-frontend`.
+For Vercel Services, the production default is the same-origin `/api` rewrite;
+the root `vercel.json` routes it to the backend service.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
