@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0F0F1A;
+  --foreground: #FAF8F4;
+  --dark: #0F0F1A;
+  --dark2: #1A1A2E;
+  --gold: #C9A96E;
+  --lgold: #E8D5B0;
+  --cream: #FAF8F4;
+  --muted: #7A7A8C;
+}
+
+@layer base {
+  body {
+    @apply bg-dark text-cream selection:bg-gold/30 selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-lgold;
+  }
+}
+
+@layer components {
+  .luxury-glass {
+    @apply bg-dark2/40 backdrop-blur-md border border-gold/10 shadow-luxury;
+  }
+
+  .luxury-button {
+    @apply px-8 py-3 rounded-xl transition-all duration-300 font-medium;
+  }
+
+  .luxury-button-primary {
+    @apply luxury-button bg-gold text-dark hover:bg-lgold hover:shadow-luxury-gold;
+  }
+
+  .luxury-button-outline {
+    @apply luxury-button border border-gold/50 text-gold hover:bg-gold/10;
+  }
+
+  .luxury-card {
+    @apply bg-dark2 rounded-2xl border border-gold/5 overflow-hidden transition-all duration-500 hover:border-gold/20 hover:shadow-luxury;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold via-lgold to-gold bg-clip-text text-transparent;
+  }
+}

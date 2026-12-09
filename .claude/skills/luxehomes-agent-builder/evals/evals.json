@@ -1,0 +1,23 @@
+{
+  "skill_name": "luxehomes-agent-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ok so I have the backend API done (properties, leads, admin endpoints all working). Now I need to implement the OpenAI agents part - the Aria agent that captures leads, the triage agent, all that stuff from the blueprint. Can you help me set this up? I want to start with the function tools since those connect to my existing database models.",
+      "expected_output": "Should install openai-agents SDK, create UserContext model, implement all function tools (save_lead, search_properties, get_property_detail, schedule_viewing) with proper decorators and docstrings, create __init__.py files",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I need to build the Aria agent - the main lead capture agent that talks to users and collects their name, phone, email naturally through conversation. It should use the function tools I already have (save_lead, search_properties). Make sure it follows the blueprint pattern with dynamic instructions based on what's already collected.",
+      "expected_output": "Should create agents/aria_agent.py with dynamic instructions function, proper tool integration, context awareness, and conversational rules. Should also create other supporting agents (FAQ, Legal, Booking) and the Triage router agent.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "my chat endpoint at routers/chat.py is just a stub right now. I need to integrate it with the agents system - connect the triage agent, set up session management with SQLAlchemySession, handle the UserContext, and catch guardrail exceptions. basically make the chat endpoint actually work with the agents",
+      "expected_output": "Should update routers/chat.py to use Runner.run() with triage_agent, set up SQLAlchemySession with DATABASE_URL_SYNC, create UserContext from request, handle InputGuardrailTripwireTriggered exception, and check for lead_captured status",
+      "files": []
+    }
+  ]
+}

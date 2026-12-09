@@ -1,0 +1,2 @@
+# Keep the legacy install command aligned with the locked runtime dependencies.
+-r requirements.txt

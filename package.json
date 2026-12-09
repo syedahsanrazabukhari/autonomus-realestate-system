@@ -1,0 +1,12 @@
+{
+  "name": "autonomus-realestate-system",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --names backend,frontend \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd luxehomes-backend && uv run uvicorn main:app --reload --port 8000",
+    "dev:frontend": "cd luxehomes-frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
